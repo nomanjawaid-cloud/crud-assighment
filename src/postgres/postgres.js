@@ -1,29 +1,3 @@
-// import { Sequelize } from "sequelize";
-// import { createUserModel } from "../model/userSchema.js";
-
-// const sequelize = new Sequelize("database", "username", "password", {
-//   host: "localhost",
-//   dialect: "postgres",
-// });
-
-// let UserModel = null;
-
-// const connection = async () => {
-//   try {
-//     await sequelize.authenticate();
-//     console.log(" Connection has been established successfully.");
-
-//     UserModel = await createUserModel(sequelize);
-
-//     await sequelize.sync();
-//     console.log("Database synced");
-//   } catch (error) {
-//     console.error(" Unable to connect to the database:", error);
-//   }
-// };
-
-// export { connection, UserModel };
-
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
 import { createUserModel } from "../models/userSchema.js";
@@ -38,22 +12,28 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     dialect: process.env.DB_DIALECT,
     port: process.env.DB_PORT,
+    logging: console.log,
   }
 );
+
 let UserModel = null;
 
-const connection = async () => {
+export const connection = async () => {
   try {
     await sequelize.authenticate();
-    console.log(" 👍 Connection has been established successfully.");
+    console.log("Database connected successfully");
 
     UserModel = await createUserModel(sequelize);
 
-    await sequelize.sync();
-    console.log(" Database synced");
-  } catch (error) {
-    console.error(" Unable to connect to the database:", error);
+    await sequelize.sync({ alter: true });
+    console.log("Tables synced successfully");
+  } catch (err) {
+    console.error("Unable to connect to DB:", err);
   }
 };
 
-export { connection, UserModel };
+// Export a function to safely get the model
+export const getUserModel = () => {
+  if (!UserModel) throw new Error("UserModel is not initialized yet");
+  return UserModel;
+};

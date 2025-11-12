@@ -1,7 +1,4 @@
-
-
-
-# Node.js CRUD API with File Upload & Zod Validation
+## Node.js CRUD API with File Upload & Zod Validation
 
 A complete **Node.js + Express** project implementing CRUD operations, file uploads, and request validation using **Zod**.  
 This project follows modern best practices with ES6 modules, async/await error handling, and modular architecture.
@@ -30,85 +27,75 @@ This project follows modern best practices with ES6 modules, async/await error h
 - **Zod**         —-> Schema-based validation
 - **dotenv**      —-> Environment variable configuration
 - **Nodemon**     —-> Development server auto-restart
+- **pg**          —-> PostgreSQL client
+- **pg-hstore**   —-> PostgreSQL hstore support
+- **sequelize**   —-> ORM for Node.js
 
-## install dependencies
+## Install Dependencies
 
+```bash
 npm init -y
-npm install express axios dotenv multer zod http-status-codes
-npm install --save-dev nodemon
+npm install express axios dotenv multer zod http-status-codes pg pg-hstore sequelize body-parser cors
+npm install --save-dev nodemon sequelize-cli
+```
 
-## CRUD Operations
+## CRUD Operations (Base path: `/api`)
 
-GET      -->   http://localhost:8000/get-posts   
-POST     -->   http://localhost:8000/create-post   
-PUT      -->   http://localhost:8000/update-post/:id   
-DELETE   -->   http://localhost:8000/delete-post/:id
+*   **GET** all posts: `GET /api/get-posts`
+*   **CREATE** a post: `POST /api/create-post`
+*   **UPDATE** a post: `PUT /api/update-post/:id`
+*   **DELETE** a post: `DELETE /api/delete-post/:id`
 
-## FILE UPLOAD
+## User Routes (Base path: `/users`)
 
-POST    -->   http://localhost:8000/api/upload-file   
-POST    -->   http://localhost:8000/api/multi-files-upload
+*   **CREATE** user: `POST /users/post`
+*   **GET** all users: `GET /users/getAll`
+*   **GET** user by ID: `GET /users/:id`
+*   **UPDATE** user: `PUT /users/:id`
+*   **DELETE** user: `DELETE /users/:id`
 
-## Zod Validation
+## File Upload
 
-POST    -->  http://localhost:8000/zod/register
+**From `crud.routes.js` (Base path: `/api`)**
+*   **POST** single file upload: `POST /api/upload`
+*   **POST** multiple files upload: `POST /api/multi-files-upload`
+
+**From `upload.routes.js` (Base path: `/upload`)**
+*   **POST** single file upload: `POST /upload/upload`
+*   **POST** multiple files upload: `POST /upload/multi-files-upload`
+
+## Zod Validation (Base path: `/zod`)
+
+*   **POST** user registration with validation: `POST /zod/register`
 
 ## Dependencies
 
-express --> Web framework
-axios   --> API calls
-dotenv  --> Environment config
-multer  --> File uploads
-zod     --> Validation
-http-status--> HTTP status handling
-nodemon --> Auto restart server in development
+- `express` --> Web framework
+- `axios`   --> API calls
+- `dotenv`  --> Environment config
+- `multer`  --> File uploads
+- `zod`     --> Validation
+- `http-status-codes`--> HTTP status handling
+- `pg` --> PostgreSQL client
+- `pg-hstore` --> PostgreSQL hstore support
+- `sequelize` --> ORM for Node.js
+- `body-parser` --> Parse incoming request bodies
+- `cors` --> Enable CORS
+- `nodemon` --> Auto restart server in development
+- `sequelize-cli` --> Sequelize CLI for development
 
-##
 
-Author: Noman
+## Project Structure
+
+1.  `src/controller`
+2.  `src/model` --> `userSchema`
+3.  `src/postgres` --> `postgres.js`
+4.  `src/routes` --> `crud.routes.js`, `upload.routes.js`, `userRoutes.js`, `zod.routes.js`
+5.  `.env`
+6.  `.gitignore`
+7.  `app.js`
+```
+
+## Author: Noman jawaid
 Date: November 2025
 Version: 1.0.0
-
-
-
-
-
-Add Postgres DB 
-create a folder
-1- userController
-2- model --> userSchema
-3- postgres --> postgres.js
-
-
-
-npm install pg sequelize
-userScheama file
-
-
-
-
-
-
-
-
-// using cli
-// Trial For sequelize cli
-npm install
-npm init -y
-npm install sequelize pg pg-hstore
-npm install --save-dev sequelize-cli
-npx sequelize-cli init
-npx sequelize-cli model:generate --name User --attributes 
-npm install express sequelize pg pg-hstore dotenv axios body-parser multer zod http-status-codes
-
-
-// Edit file
-// crud controller
-// model --> userSchema.js
-// postgres --> postgres.js
-// crud routes
-// .env
-// .gitignore
-// app.js
-// config --> userConfig.js
-// 

@@ -1,31 +1,26 @@
-import dotenv from "dotenv";
 import express from "express";
-import router from "./src/routes/crud.routes.js";
-import uploadRouter from "./src/routes/upload.routes.js";
-import zodRouter from "./src/routes/zod.routes.js"; // add zod
-
-import { connection } from "./src/postgres/postgres.js"; // Emp crud
-
+import dotenv from "dotenv";
+import userRoutes from "./src/routes/userRoutes.js";
+import { connection } from "./src/postgres/postgres.js";
 import cors from "cors";
+import uploadRoutes from "./src/routes/upload.routes.js";
+import zodRoutes from "./src/routes/zod.routes.js";
+import crudRoutes from "./src/routes/crud.routes.js";
 
 dotenv.config();
-
 const app = express();
-
+app.use(express.json());
 const API_BASE = process.env.API_BASE || "https://jsonplaceholder.typicode.com";
 
-app.use(express.json());
-app.use(cors());
-app.use("/", router);
-
-// Use the upload router with a base path (important)
-app.use("/api", uploadRouter);
-
-// Zod
-app.use("/zod", zodRouter); // add zod
-
-const PORT = process.env.PORT || 9000;
-
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-
 connection();
+
+app.use(cors());
+// // Routes
+app.use("/users", userRoutes); // Add 
+app.use("/zod", zodRoutes);  // Add zod
+app.use("/api", crudRoutes); // Add CRUD routes
+app.use("/upload", uploadRoutes); // Add upload routes
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server running on port ${process.env.PORT}`);
+});
